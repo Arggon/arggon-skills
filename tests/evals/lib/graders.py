@@ -165,6 +165,17 @@ def run_grader(g, ctx):
         score = 1.0 if passed else 0.0
     elif gtype in ("llm", "model", "rubric", "llm_rubric"):
         passed, evidence = _run_llm(g, ctx); score = 1.0 if passed else 0.0
+    elif gtype == "baseline":
+        # LLM-judge vs referencia (transcript/output) al menos igual de bien; requiere judge_cmd. (Anthropic `baseline`.)
+        bf = Path(ctx.get("task_dir", "")) / (g.get("baseline_file") or g.get("baseline") or "")
+        ref = ""
+        if bf.exists():
+            try:
+                ref = bf.read_text(encoding="utf-8")
+            except Exception:
+                ref = ""
+        crit = (g.get("criteria", "") + "\n\nREFERENCIA (baseline, no peor):\n" + ref).strip()
+        passed, evidence = _run_llm({**g, "criteria": crit}, ctx); score = 1.0 if passed else 0.0
     elif gtype in ("unknown",):
         passed = False; evidence = "UNKNOWN"; score = 0.0
     else:
