@@ -1,0 +1,6 @@
+# Catálogo de skills disponibles.
+# Formato (columnas separadas por TAB): nombre<TAB>descripcion<TAB>archivos (separados por coma)
+# El instalador ignora las líneas que empiezan por #.
+hello-world	Skill mínima de ejemplo que muestra el formato SKILL.md; úsala como plantilla.	SKILL.md
+git-commit	Genera mensajes de commit convencionales (Conventional Commits) a partir de un diff.	SKILL.md
+skill-creator	Guía para crear, documentar y publicar nuevas skills en arggon-skills.	SKILL.md,references/authoring.md
