@@ -67,6 +67,7 @@ Con `--global` la raíz es `~/.agentes/skills/` en lugar de `./.agentes/skills/`
 | `hello-world` | Plantilla mínima que muestra el formato de una skill. |
 | `git-commit` | Ayuda a escribir mensajes de commit convencionales. |
 | `skill-creator` | Guía para crear y publicar nuevas skills en este repositorio. |
+| `arggon-research` | Investigación rigurosa: método científico, revisiones SOTA y estándares de reproducibilidad. |
 
 ## Añadir una skill
 
