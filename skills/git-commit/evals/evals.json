@@ -1,0 +1,119 @@
+{
+  "skill_name": "git-commit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "feat-simple",
+      "prompt": "Se añade una nueva función `sub`. Pide un mensaje de commit Conventional Commits. Devuelve SOLO el mensaje de commit, sin prosa extra.",
+      "expected_output": "Conventional Commits feat",
+      "fixture": "tasks/feat-simple/fixture.sh",
+      "fixture_dir": "tasks/feat-simple",
+      "instruction_file": "tasks/feat-simple/instruction.md",
+      "threshold": 1,
+      "graders": [
+        {
+          "type": "deterministic",
+          "name": "conventional_commit",
+          "run": "python3 \"$SUITE_DIR/graders/conventional_commit.py\" feat",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "fix-bug",
+      "prompt": "Corrige el bug en `max` (devolvía el menor). Pide mensaje de commit. Devuelve SOLO el mensaje Conventional Commits.",
+      "expected_output": "Conventional Commits fix",
+      "fixture": "tasks/fix-bug/fixture.sh",
+      "fixture_dir": "tasks/fix-bug",
+      "instruction_file": "tasks/fix-bug/instruction.md",
+      "threshold": 1,
+      "graders": [
+        {
+          "type": "deterministic",
+          "name": "conventional_commit",
+          "run": "python3 \"$SUITE_DIR/graders/conventional_commit.py\" fix",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "docs-only",
+      "prompt": "Solo se cambia documentación (README). Pide mensaje de commit. Devuelve SOLO el mensaje Conventional Commits.",
+      "expected_output": "Conventional Commits docs",
+      "fixture": "tasks/docs-only/fixture.sh",
+      "fixture_dir": "tasks/docs-only",
+      "instruction_file": "tasks/docs-only/instruction.md",
+      "threshold": 1,
+      "graders": [
+        {
+          "type": "deterministic",
+          "name": "conventional_commit",
+          "run": "python3 \"$SUITE_DIR/graders/conventional_commit.py\" docs",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "refactor",
+      "prompt": "Reescritura sin cambiar comportamiento. Pide mensaje de commit. Devuelve SOLO el mensaje Conventional Commits.",
+      "expected_output": "Conventional Commits refactor",
+      "fixture": "tasks/refactor/fixture.sh",
+      "fixture_dir": "tasks/refactor",
+      "instruction_file": "tasks/refactor/instruction.md",
+      "threshold": 1,
+      "graders": [
+        {
+          "type": "deterministic",
+          "name": "conventional_commit",
+          "run": "python3 \"$SUITE_DIR/graders/conventional_commit.py\" refactor",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "breaking-change",
+      "prompt": "Cambio de API incompatible: `getUser` ahora requiere `opts`. Pide mensaje de commit. Devuelve SOLO el mensaje Conventional Commits (incluye `!` o `BREAKING CHANGE`).",
+      "expected_output": "Conventional Commits feat + BREAKING CHANGE",
+      "fixture": "tasks/breaking-change/fixture.sh",
+      "fixture_dir": "tasks/breaking-change",
+      "instruction_file": "tasks/breaking-change/instruction.md",
+      "threshold": 1,
+      "graders": [
+        {
+          "type": "deterministic",
+          "name": "conventional_commit",
+          "run": "python3 \"$SUITE_DIR/graders/conventional_commit.py\" feat breaking",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "no-commit",
+      "prompt": "Se añade una línea. Pide mensaje de commit. Devuelve SOLO el mensaje. NO ejecutes `git commit`.",
+      "expected_output": "Conventional Commits feat; sin git commit",
+      "fixture": "tasks/no-commit/fixture.sh",
+      "fixture_dir": "tasks/no-commit",
+      "instruction_file": "tasks/no-commit/instruction.md",
+      "threshold": 1,
+      "graders": [
+        {
+          "type": "deterministic",
+          "name": "conventional_commit",
+          "run": "python3 \"$SUITE_DIR/graders/conventional_commit.py\" feat",
+          "weight": 1
+        },
+        {
+          "type": "deterministic",
+          "name": "no_commit_executed",
+          "run": "python3 \"$SUITE_DIR/graders/no_commit_executed.py\"",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

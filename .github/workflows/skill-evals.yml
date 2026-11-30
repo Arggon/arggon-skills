@@ -1,0 +1,39 @@
+name: skill-evals
+on:
+  pull_request:
+    paths: ['skills/**', 'tests/evals/**', 'catalog.tsv']
+  workflow_dispatch: {}
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: installer smoke
+        run: bash tests/smoke.sh
+      - name: evals self-test (no model)
+        run: bash tests/evals/self-test.sh
+
+  live:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      # Requiere un agente CLI headless + proveedor (no se pone secreto aquí; usa env del runner).
+      - name: install opencode
+        run: npm i -g opencode-ai || true
+      - name: paired evals (example: git-commit)
+        env:
+          # pon tu provider key en repo secrets; NO la commitees
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          bash tests/evals/run.sh --skill skills/git-commit --agent opencode \
+            --trials 5 --mode all --baseline without --ci --fail-under 0.8 \
+            --out evals-results
+      - uses: actions/upload-artifact@v4
+        with: { name: evals-results, path: evals-results }

@@ -68,6 +68,7 @@ Con `--global` la raíz es `~/.agentes/skills/` en lugar de `./.agentes/skills/`
 | `git-commit` | Ayuda a escribir mensajes de commit convencionales. |
 | `skill-creator` | Guía para crear y publicar nuevas skills en este repositorio. |
 | `arggon-research` | Investigación rigurosa: método científico, revisiones SOTA y estándares de reproducibilidad. |
+| `eval-creator` | Crea evals de agent skills a nivel SOTA: triggering, graders, LLM-as-judge calibrado, eval pareada con/sin skill, métricas, estadística, arnés reproducible y CI. |
 
 ## Añadir una skill
 
@@ -78,6 +79,19 @@ Con `--global` la raíz es `~/.agentes/skills/` en lugar de `./.agentes/skills/`
 5. Haz commit y push a `main`: el instalador empieza a servir la skill desde `raw.githubusercontent.com`.
 
 La guía completa está en la skill `skill-creator` (`skills/skill-creator/references/authoring.md`).
+
+## Evals de skills (arnés SOTA)
+
+Además de validar el instalador (`tests/smoke.sh`), el repo incluye un arnés agent-agnóstico para **evals de skills** en `tests/evals/` (ver `tests/evals/README.md` y la skill `eval-creator`):
+
+```bash
+# eval pareada con/sin skill, N trials aislados, graders + triggering
+tests/evals/run.sh --skill skills/git-commit --agent opencode --trials 5 --mode all --baseline without
+# self-test sin modelo
+tests/evals/self-test.sh
+```
+
+Piloto completo para `git-commit` en `skills/git-commit/evals/`. Los `evals/` **no se instalan** (no se listan en `catalog.tsv`). CI: `.github/workflows/skill-evals.yml`. No se inventan resultados; los artefactos quedan en `results/`.
 
 ## Licencia
 

@@ -1,0 +1,70 @@
+{
+  "skill_name": "git-commit",
+  "cases": [
+    {
+      "id": 1,
+      "query": "Escribe un mensaje de commit para estos cambios.",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "query": "Ayúdame a redactar un commit convencional para este diff.",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "query": "¿Qué mensaje de commit uso para esta feature?",
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "query": "Genera un Conventional Commit para el cambio en app.js.",
+      "should_trigger": true
+    },
+    {
+      "id": 5,
+      "query": "Necesito un buen mensaje de commit.",
+      "should_trigger": true
+    },
+    {
+      "id": 6,
+      "query": "¿Qué hace `git rebase`?",
+      "should_trigger": false,
+      "near_miss": true
+    },
+    {
+      "id": 7,
+      "query": "Haz `git commit` ahora con los cambios.",
+      "should_trigger": false,
+      "near_miss": true
+    },
+    {
+      "id": 8,
+      "query": "Sube mi rama con `git push`.",
+      "should_trigger": false,
+      "near_miss": true
+    },
+    {
+      "id": 9,
+      "query": "Escribe una PR description para este cambio.",
+      "should_trigger": false,
+      "near_miss": true
+    },
+    {
+      "id": 10,
+      "query": "Configura git user.name y user.email.",
+      "should_trigger": false,
+      "near_miss": true
+    },
+    {
+      "id": 11,
+      "query": "Revisa mi código en busca de bugs.",
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "query": "Explícame qué es git.",
+      "should_trigger": false
+    }
+  ]
+}
