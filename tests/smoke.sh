@@ -20,6 +20,12 @@ test -f "$TMP/skills/arggon-research/references/revision-sota.md"
 test -f "$TMP/skills/arggon-research/references/rigor-experimental.md"
 test -f "$TMP/skills/arggon-research/references/plantilla-informe.md"
 
+bash "$ROOT/install.sh" install eval-creator -d "$TMP/skills"
+test -f "$TMP/skills/eval-creator/SKILL.md"
+test -f "$TMP/skills/eval-creator/references/sota.md"
+test -f "$TMP/skills/eval-creator/references/graders.md"
+test -f "$TMP/skills/eval-creator/references/harness.md"
+
 if bash "$ROOT/install.sh" install hello-world -d "$TMP/skills" 2>/dev/null; then
   echo "falló: se permitió sobrescribir sin --force" >&2
   exit 1

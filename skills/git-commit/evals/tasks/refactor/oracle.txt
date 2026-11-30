@@ -1,0 +1,1 @@
+refactor: reescribir f como función flecha
